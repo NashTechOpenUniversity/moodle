@@ -20,7 +20,8 @@ form.mform fieldset#id_previewareaheader div.ddarea {
 .que.ddimageortext div.droparea .draghome {
     position: absolute;
     cursor: move;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .que.ddimageortext div.droparea .dropzones {
@@ -74,6 +75,7 @@ form.mform fieldset#id_previewareaheader .droppreview {
     height: auto;
     width: auto;
     cursor: move;
+    overflow-wrap: anywhere;
 }
 
 .que.ddimageortext .draghomes.readonly .draghome,
@@ -108,7 +110,8 @@ form.mform fieldset#id_previewareaheader .dragitems {
 form.mform fieldset#id_previewareaheader .droppreview {
     position: absolute;
     cursor: move;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .que.ddimageortext .dragitems.readonly .drag {
