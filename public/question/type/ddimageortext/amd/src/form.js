@@ -241,12 +241,25 @@ define(['jquery', 'core/dragdrop'], function($, dragDrop) {
         resizeAllDragsAndDropsInGroup: function(group) {
             var drops = $('.dropzones .droppreview.group' + group),
                 maxWidth = 0,
-                maxHeight = 0;
+                maxHeight = 0,
+                // Allow for the group sizing's 10px and the item's border.
+                maxTextWidth = Math.max(0, $('#id_previewareaheader .dropbackground').width() - 12);
 
             // Find the maximum size of any drag in this groups.
             drops.each(function(i, drop) {
+                if (drop.tagName !== 'IMG') {
+                    $(drop).css({
+                        'box-sizing': 'content-box',
+                        width: 'max-content',
+                        'max-width': maxTextWidth + 'px'
+                    });
+                }
                 maxWidth = Math.max(maxWidth, Math.ceil(drop.offsetWidth));
                 maxHeight = Math.max(maxHeight, Math.ceil(drop.offsetHeight));
+                if (drop.tagName !== 'IMG') {
+                    // Keep the measured width and remove the temporary limit before applying group padding.
+                    $(drop).width($(drop).width()).css('max-width', '');
+                }
             });
 
             // The size we will want to set is a bit bigger than this.
