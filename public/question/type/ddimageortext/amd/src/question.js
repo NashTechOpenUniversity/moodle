@@ -237,10 +237,15 @@ define([
         var root = this.getRoot(),
             dragHomes = root.find(".draghome.group" + group),
             maxWidth = 0,
-            maxHeight = 0;
+            maxHeight = 0,
+            // Allow for the group sizing's 10px and the item's border.
+            maxTextWidth = Math.max(0, this.bgImage().get(0).naturalWidth - 12);
 
         // Find the maximum size of any drag in this groups.
         dragHomes.each(function(i, drag) {
+            if (drag.tagName !== 'IMG') {
+                $(drag).css('max-width', maxTextWidth + 'px');
+            }
             maxWidth = Math.max(maxWidth, Math.ceil(drag.offsetWidth));
             maxHeight = Math.max(maxHeight, Math.ceil(drag.offsetHeight));
         });
@@ -254,8 +259,10 @@ define([
         dragHomes.each(function(i, drag) {
             const top = Math.floor((maxHeight - drag.offsetHeight) / 2);
             // Set top padding so the item is centred.
+            // Remove the temporary measurement limit so the group width can take effect.
             $(drag).width(maxWidth).height(maxHeight).css({
                 'padding-top': top + 'px',
+                'max-width': '',
             });
         });
 
